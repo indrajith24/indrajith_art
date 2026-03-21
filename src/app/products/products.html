@@ -1,0 +1,37 @@
+<div class="product-section">
+
+  <div class="container-fluid bg-light py-5">
+
+    
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-dark">Our Products</h2>
+      <p class="text-muted">Choose from our latest collection</p>
+      <hr class="w-25 mx-auto">
+    </div>
+
+    <div class="container">
+      <div class="row g-4">
+
+        @for (product of products; track product.id) {
+
+          <div class="col-md-4 d-flex justify-content-center">
+            <div class="product-wrapper p-2 w-100">
+              <app-card [item]="product"></app-card>
+            </div>
+          </div>
+
+        } @empty {
+
+          <div class="col-12 text-center">
+            <div class="alert alert-warning">
+              There are no items available.
+            </div>
+          </div>
+
+        }
+
+      </div>
+    </div>
+
+  </div>
+</div>
